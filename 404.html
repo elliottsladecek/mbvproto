@@ -46,7 +46,7 @@
   <div class="wrap">
     <div class="hero-text">
       <div class="tb"><h1 class="display"><span style="font-weight:300;font-size:.65em">Maïté</span><br><span style="white-space:nowrap">Blanchette Vézina</span></h1>
-      <p class="lead">Avocate de formation et ancienne mairesse de Sainte-Luce et ancienne ministre, Maïté Blanchette Vézina possède une expérience en droit, en gestion et en politique municipale. Elle souhaite demeurer proche des citoyens et à l’écoute des gens de La Peltrie.</p><a class="hero-more" href="#depute">À propos de la députée <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+      <p class="lead">Avocate de formation, ancienne mairesse de Sainte-Luce et ancienne ministre, Maïté Blanchette Vézina possède une expérience en droit, en gestion et en politique municipale. Elle souhaite demeurer proche des citoyens et à l’écoute des gens de La Peltrie.</p><a class="hero-more" href="#depute">À propos de la députée <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
     </div>
 
     <div class="card">
@@ -108,11 +108,11 @@
           <rect width="620" height="470" rx="25" fill="#EAF0FF"/>
           <path d="M242 156L155 28L81 72L31 106L154 233L122 265L127 269L138 272L137 261L139 260L146 259L151 255L153 258L155 261L156 261L157 260L169 272L168 273L179 284L169 294L171 300L170 301L171 303L163 310L167 313L172 308L172 311L171 313L184 325L182 326L213 357L215 357L223 365L212 369L224 382L217 383L239 406L238 406L249 417L286 407L300 392L302 394L303 392L305 394L306 393L348 435L359 425L356 422L357 420L357 420L354 416L354 416L351 412L355 408L355 407L369 401L368 397L362 395L360 393L360 392L361 393L360 390L360 388L356 389L354 388L352 389L353 388L353 386L354 386L353 384L348 388L326 366L322 360L320 359L313 352L305 357L293 350L275 342L269 340L272 337L264 328L287 305L291 309L310 297L281 253L299 239L265 188L243 157Z" fill="rgba(157,187,255,.6)" stroke="#1B2D4F" stroke-width="2.5" stroke-linejoin="round"/>
           <text x="584" y="94" text-anchor="end" class="map-name">La Peltrie</text>
-          <g class="poi"><path d="M252 280L386 262" class="leader"/><circle cx="252" cy="280" r="7"/><text x="392" y="267">Saint-Gabriel-de-Valcartier</text></g>
-          <g class="poi"><path d="M237 327L386 300" class="leader"/><circle cx="237" cy="327" r="7"/><text x="392" y="305">Shannon</text></g>
-          <g class="poi"><path d="M293 335L386 338" class="leader"/><circle cx="293" cy="335" r="7"/><text x="392" y="343">Québec – Haute-Saint-Charles</text></g>
-          <g class="poi"><path d="M354 395L386 380" class="leader"/><circle cx="354" cy="395" r="7"/><text x="392" y="385">Québec – Les Rivières</text></g>
-          <g class="poi"><path d="M354 412L386 424" class="leader"/><circle cx="354" cy="412" r="7"/><text x="392" y="429">L’Ancienne-Lorette</text></g>
+          <g class="poi" data-s="stg" tabindex="0" role="button" aria-pressed="false" aria-label="Saint-Gabriel-de-Valcartier"><path d="M252 280L386 262" class="leader"/><rect class="hit" x="386" y="242" width="234" height="38"/><circle class="hit" cx="252" cy="280" r="8"/><circle cx="252" cy="280" r="7"/><text x="392" y="267">Saint-Gabriel-de-Valcartier</text></g>
+          <g class="poi" data-s="shannon" tabindex="0" role="button" aria-pressed="false" aria-label="Shannon"><path d="M237 327L386 300" class="leader"/><rect class="hit" x="386" y="280" width="234" height="38"/><circle class="hit" cx="237" cy="327" r="8"/><circle cx="237" cy="327" r="7"/><text x="392" y="305">Shannon</text></g>
+          <g class="poi" data-s="hsc" tabindex="0" role="button" aria-pressed="false" aria-label="Québec – Haute-Saint-Charles"><path d="M293 335L386 338" class="leader"/><rect class="hit" x="386" y="318" width="234" height="38"/><circle class="hit" cx="293" cy="335" r="8"/><circle cx="293" cy="335" r="7"/><text x="392" y="343">Québec – Haute-Saint-Charles</text></g>
+          <g class="poi" data-s="riv" tabindex="0" role="button" aria-pressed="false" aria-label="Québec – Les Rivières"><path d="M354 395L386 380" class="leader"/><rect class="hit" x="386" y="360" width="234" height="38"/><circle class="hit" cx="354" cy="395" r="8"/><circle cx="354" cy="395" r="7"/><text x="392" y="385">Québec – Les Rivières</text></g>
+          <g class="poi" data-s="lor" tabindex="0" role="button" aria-pressed="false" aria-label="L’Ancienne-Lorette"><path d="M354 412L386 424" class="leader"/><rect class="hit" x="386" y="404" width="234" height="38"/><circle class="hit" cx="354" cy="412" r="8"/><circle cx="354" cy="412" r="7"/><text x="392" y="429">L’Ancienne-Lorette</text></g>
           <g transform="translate(580 214)"><path d="M0 -26 8 0H-8Z" fill="#1B2D4F"/><text x="0" y="22" text-anchor="middle" class="map-n">N</text></g>
         </svg>
       </figure>
@@ -136,6 +136,12 @@
   </div>
 </section>
 
+<dialog class="fiche" id="sfiche" aria-labelledby="sfiche-nom">
+  <div class="fiche-in sf">
+    <button class="fiche-x" type="button" aria-label="Fermer">✕</button>
+    <div class="sf-body"></div>
+  </div>
+</dialog>
 <dialog class="fiche" id="fiche" aria-labelledby="fiche-nom">
   <div class="fiche-in">
     <button class="fiche-x" id="fiche-x" type="button" aria-label="Fermer">✕</button>
@@ -207,6 +213,20 @@
         <a class="cc" href="https://www.google.com/maps/search/?api=1&query=5121+Bd+Chauveau+O,+Qu%C3%A9bec,+QC+G2E+5A6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Adresse</b><span>5121 Bd Chauveau O, local 201<br>Québec, QC G2E 5A6</span></a>
         <div class="cc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Heures d’ouverture</b><dl class="hrs"><dt>Lundi au jeudi</dt><dd>8 h 30 – 12 h<br>13 h – 16 h 30</dd><dt>Vendredi</dt><dd>8 h 30 – 12 h</dd><dt>Samedi et dimanche</dt><dd>Fermé</dd></dl></div>
       </div>
+      <form id="form" novalidate>
+        <input type="hidden" name="access_key" value="96562b24-fc41-4b0c-b5ec-8131f911f9dc">
+        <input type="hidden" name="subject" value="Nouveau message du site de la députée">
+        <input type="hidden" name="from_name" value="Site Maïté Blanchette Vézina">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="f2"><div class="field"><label for="nom">Nom</label><input id="nom" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="courriel">Courriel</label><input id="courriel" name="email" type="email" autocomplete="email" required></div></div>
+        <div class="f2"><div class="field"><label for="tel">Téléphone <span class="req">(facultatif)</span></label><input id="tel" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="sujet">Sujet</label><select id="sujet" name="topic"><option value="Dossier ou démarche">Dossier ou démarche</option><option value="Programme ou subvention">Programme ou subvention</option><option value="Invitation ou événement">Invitation ou événement</option><option value="Médias">Médias</option><option value="Autre">Autre</option></select></div></div>
+        <div class="field"><label for="msg">Message</label><textarea id="msg" name="message" required></textarea></div>
+        <p class="note">Votre message est transmis au bureau de circonscription. N’y inscrivez pas de renseignements confidentiels.</p>
+        <button class="btn" type="submit">Envoyer</button>
+        <p class="msg" id="status" role="status" aria-live="polite"></p>
+      </form>
       <div class="map">
         <iframe title="Carte : bureau de circonscription, 5121 boulevard Chauveau Ouest, Québec" src="https://www.google.com/maps?q=5121+Boulevard+Chauveau+O,+Qu%C3%A9bec,+QC+G2E+5A6&amp;output=embed&amp;hl=fr" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>

@@ -105,7 +105,7 @@
     "Ressources":"Resources",
     "Langue":"Language",
     "Maïté Blanchette Vézina, députée de La Peltrie":"Maïté Blanchette Vézina, MNA for La Peltrie",
-    "Avocate de formation et ancienne mairesse de Sainte-Luce et ancienne ministre, Maïté Blanchette Vézina possède une expérience en droit, en gestion et en politique municipale. Elle souhaite demeurer proche des citoyens et à l’écoute des gens de La Peltrie.":"Lawyer by training, former mayor of Sainte-Luce and former minister, Maïté Blanchette Vézina has experience in law, management and municipal politics. She wants to stay close to citizens and listen to the people of La Peltrie.",
+    "Avocate de formation, ancienne mairesse de Sainte-Luce et ancienne ministre, Maïté Blanchette Vézina possède une expérience en droit, en gestion et en politique municipale. Elle souhaite demeurer proche des citoyens et à l’écoute des gens de La Peltrie.":"Lawyer by training, former mayor of Sainte-Luce and former minister, Maïté Blanchette Vézina has experience in law, management and municipal politics. She wants to stay close to citizens and listen to the people of La Peltrie.",
     "Maïté Blanchette Vézina en conférence de presse, devant des drapeaux du Québec":"Maïté Blanchette Vézina speaking at a press conference in front of Québec flags",
     "Courriel":"Email",
     "Comment je peux vous aider":"How I can help you",
@@ -204,6 +204,17 @@
     "Que dois-je préparer avant de contacter le bureau?":"What should I prepare before contacting the office?",
     "Comment joindre le bureau?":"How do I reach the office?",
     "Par téléphone au 418 877-5260, par courriel à maite.blanchettevezina.LAPE@assnat.qc.ca ou en personne au 5121 Bd Chauveau O, local 201, à Québec. Le bureau est ouvert du lundi au jeudi de 8 h 30 à 12 h et de 13 h à 16 h 30, et le vendredi de 8 h 30 à 12 h.":"By phone at 418 877-5260, by email at maite.blanchettevezina.LAPE@assnat.qc.ca or in person at 5121 Bd Chauveau O, suite 201, in Québec City. The office is open Monday to Thursday from 8:30 a.m. to 12:00 p.m. and from 1:00 p.m. to 4:30 p.m., and on Friday from 8:30 a.m. to 12:00 p.m.",
+    "Nom":"Name","Courriel":"Email","Téléphone":"Phone","(facultatif)":"(optional)","Sujet":"Subject","Message":"Message","Envoyer":"Send",
+    "Dossier ou démarche":"File or administrative matter","Programme ou subvention":"Program or grant","Invitation ou événement":"Invitation or event","Médias":"Media","Autre":"Other",
+    "Votre message est transmis au bureau de circonscription. N’y inscrivez pas de renseignements confidentiels.":"Your message is sent to the constituency office. Please do not include confidential information.",
+    "Veuillez remplir votre nom, un courriel valide et votre message.":"Please enter your name, a valid email and your message.",
+    "Envoi en cours…":"Sending…","Merci! Votre message a bien été envoyé.":"Thank you! Your message has been sent.",
+    "Le message n’a pas pu être envoyé. Écrivez-nous directement par courriel.":"The message could not be sent. Please email us directly.",
+        "Municipalité":"Municipality","Ville":"City","Arrondissement de Québec":"Québec City borough","Population (2021)":"Population (2021)","Variation 2016-2021":"Change 2016–2021","Superficie":"Area",
+    "Page Wikipédia":"Wikipedia page","Portrait de l’arrondissement":"Borough profile","Actualités du bureau":"Office news","Joindre le bureau":"Contact the office",
+    "Statistique Canada, recensement de 2021; Ville de Québec pour les arrondissements. Chiffres de la municipalité ou de l’arrondissement au complet.":"Statistics Canada, 2021 census; Ville de Québec for the boroughs. Figures cover the whole municipality or borough.",
+    "Maire":"Mayor","Mairesse":"Mayor","Maire de Québec":"Mayor of Québec City","Conseillères et conseillers d’arrondissement":"Borough councillors","(président)":"(chair)","(présidente)":"(chair)",
+    "Site de la Ville":"City website","Site de la municipalité":"Municipality website","Site de la Ville de Québec":"Québec City website",
     "Page Contact →":"Contact page →",
     "Les services du bureau sont-ils gratuits?":"Are the office’s services free?",
     "Oui, les services du bureau de circonscription sont gratuits.":"Yes, the constituency office’s services are free of charge.",
@@ -515,14 +526,58 @@
   }else{window.addEventListener('hashchange',function(){route(false);});}
   route(true);
   traduireDOM();
-  var form=document.getElementById('form'),status=document.getElementById('status');
+  var form=document.getElementById('form'),status=document.getElementById('status'),stMsg='';
+  function say(m,cls){stMsg=m;status.className='msg'+(cls?' '+cls:'');status.textContent=m?T(m):'';}
   if(form)form.addEventListener('submit',function(e){
     e.preventDefault();
-    var mail=document.getElementById('courriel').value.trim();
-    if(!document.getElementById('nom').value.trim()||!mail||mail.indexOf('@')<1||!document.getElementById('msg').value.trim()){
-      status.textContent='Il manque votre nom, un courriel valide ou votre message.';
-      return;
-    }
-    status.textContent="Prototype : le message n'a pas été envoyé. Le formulaire sera relié au courriel du bureau à la mise en ligne.";
+    var n=form.name.value.trim(),mail=form.email.value.trim(),m=form.message.value.trim();
+    if(!n||!/^\S+@\S+\.\S+$/.test(mail)||!m){say('Veuillez remplir votre nom, un courriel valide et votre message.','er');return;}
+    var btn=form.querySelector('button'),data={};
+    btn.disabled=true;say('Envoi en cours…','');
+    new FormData(form).forEach(function(v,k){data[k]=v;});data.replyto=mail;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json();})
+      .then(function(j){if(j&&j.success){say('Merci! Votre message a bien été envoyé.','ok');form.reset();}else say('Le message n’a pas pu être envoyé. Écrivez-nous directement par courriel.','er');})
+      .catch(function(){say('Le message n’a pas pu être envoyé. Écrivez-nous directement par courriel.','er');})
+      .then(function(){btn.disabled=false;});
   });
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){if(stMsg)status.textContent=T(stMsg);},0);});});
+  (function(){
+    var fig=document.querySelector('.cmap'),dlg=document.getElementById('sfiche');if(!fig||!dlg)return;
+    var VQ='https://www.ville.quebec.qc.ca/apropos/portrait/quelques_chiffres/arrondissements/';
+    var D={
+      stg:{n:'Saint-Gabriel-de-Valcartier',s:'https://saint-gabriel-de-valcartier.ca/',sl:'Site de la municipalité',e:[{l:'Maire',v:'Brent Montgomery'}],t:'Municipalité',p:3223,v:-5,a:null,w:'https://fr.wikipedia.org/wiki/Saint-Gabriel-de-Valcartier',wl:'Page Wikipédia'},
+      shannon:{n:'Shannon',s:'https://shannon.ca/',sl:'Site de la Ville',e:[{l:'Mairesse',v:'Sarah Perreault'}],t:'Ville',p:6432,v:6.6,a:63.5,w:'https://fr.wikipedia.org/wiki/Shannon_(Québec)',wl:'Page Wikipédia'},
+      hsc:{n:'Québec – Haute-Saint-Charles',s:'https://www.ville.quebec.qc.ca/citoyens/arrondissements/lahautesaintcharles/index.aspx',sl:'Site de la Ville de Québec',e:[{l:'Maire de Québec',v:'Bruno Marchand'},{l:'Conseillères et conseillers d’arrondissement',v:'Marc Roussin (président), Marie-Josée Asselin, Stéphane Lachance'}],t:'Arrondissement de Québec',p:88460,v:3.3,a:148.4,w:VQ+'lahautesaintcharles.aspx',wl:'Portrait de l’arrondissement'},
+      riv:{n:'Québec – Les Rivières',s:'https://www.ville.quebec.qc.ca/citoyens/arrondissements/lesrivieres/index.aspx',sl:'Site de la Ville de Québec',e:[{l:'Maire de Québec',v:'Bruno Marchand'},{l:'Conseillères et conseillers d’arrondissement',v:'Catherine Deschamps (présidente), Clément Bourdeau, Maxime Elmaleh'}],t:'Arrondissement de Québec',p:77000,v:5.4,a:48.6,w:VQ+'lesrivieres.aspx',wl:'Portrait de l’arrondissement'},
+      lor:{n:'L’Ancienne-Lorette',s:'https://lancienne-lorette.org/',sl:'Site de la Ville',e:[{l:'Maire',v:'Gaétan Pageau'}],t:'Ville',p:16970,v:2.6,a:7.7,w:'https://fr.wikipedia.org/wiki/L%27Ancienne-Lorette',wl:'Page Wikipédia'}
+    },cur=null,last=null;
+    function nb(x,d){return x.toLocaleString(LANG==='en'?'en-CA':'fr-CA',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+    function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+    function fill(){
+      if(!cur)return;var d=D[cur],sg=d.v>0?'+':'';
+      dlg.querySelector('.sf-body').innerHTML='<h3 id="sfiche-nom">'+esc(d.n)+'</h3><p class="role">'+esc(T(d.t))+'</p><dl class="sf-stats"><div><dt>'+esc(T('Population (2021)'))+'</dt><dd>'+nb(d.p)+'</dd></div><div><dt>'+esc(T('Variation 2016-2021'))+'</dt><dd>'+sg+nb(d.v,1)+' %</dd></div>'+(d.a?'<div><dt>'+esc(T('Superficie'))+'</dt><dd>'+nb(d.a,1)+' km²</dd></div>':'')+'</dl>'+(d.e?'<dl class="sf-elus">'+d.e.map(function(x){return '<div><dt>'+esc(T(x.l))+'</dt><dd>'+esc(x.v.replace('(président)',T('(président)')).replace('(présidente)',T('(présidente)')))+'</dd></div>';}).join('')+'</dl>':'')+'<div class="sf-links"><a href="'+d.s+'" target="_blank" rel="noopener">'+esc(T(d.sl))+' ↗</a><a href="'+d.w+'" target="_blank" rel="noopener">'+esc(T(d.wl))+' ↗</a></div><p class="sf-src">'+esc(T('Statistique Canada, recensement de 2021; Ville de Québec pour les arrondissements. Chiffres de la municipalité ou de l’arrondissement au complet.'))+'</p>';
+    }
+    function mark(){fig.querySelectorAll('.poi').forEach(function(g){var on=g.getAttribute('data-s')===cur;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on?'true':'false');});}
+    function ouvrir(g){last=g;cur=g.getAttribute('data-s');fill();mark();if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute('open','');}}
+    function fini(){dlg.classList.remove('closing');if(dlg.close){dlg.close();}else{dlg.removeAttribute('open');}cur=null;mark();if(last)last.focus();}
+    function fermer(){
+      if(dlg.classList.contains('closing'))return;
+      var calme=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      if(calme){fini();return;}
+      dlg.classList.add('closing');var fait=false;
+      function une(){if(fait)return;fait=true;dlg.removeEventListener('animationend',fin);fini();}
+      function fin(e){if(e.target===dlg)une();}
+      dlg.addEventListener('animationend',fin);setTimeout(une,450);
+    }
+    dlg.addEventListener('cancel',function(e){e.preventDefault();fermer();});
+    dlg.addEventListener('click',function(e){if(e.target===dlg)fermer();});
+    dlg.querySelector('.fiche-x').addEventListener('click',fermer);
+    (function(){var wrap=document.createElement('div');wrap.className='poi-list';
+      fig.querySelectorAll('.poi').forEach(function(g){var b=document.createElement('button');b.type='button';b.textContent=D[g.getAttribute('data-s')].n;b.addEventListener('click',function(){ouvrir(g);});wrap.appendChild(b);});
+      fig.appendChild(wrap);})();
+    fig.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.poi');if(g)ouvrir(g);});
+    fig.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var g=e.target.closest&&e.target.closest('.poi');if(!g)return;e.preventDefault();ouvrir(g);});
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(fill,0);});});
+  })();
 })();
